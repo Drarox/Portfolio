@@ -4,31 +4,36 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "nuxt build",
     "dev": "nuxt dev",
+    "build": "nuxt build",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
-    "build-static": "npm run generate",
-    "deploy-only": "npx wrangler pages deploy .output/public/ --project-name yannick-burkard --branch=main",
-    "build-and-deploy": "npm run build-static && npm run deploy-only"
+    "typecheck": "nuxt typecheck",
+    "lint": "eslint .",
+    "check": "bun run typecheck && bun run lint",
+    "prebuild": "bun run check",
+    "pregenerate": "bun run check",
+    "build-static": "bun run generate",
+    "deploy-only": "bunx wrangler pages deploy .output/public/ --project-name yannick-burkard --branch=main",
+    "build-and-deploy": "bun run build-static && bun run deploy-only"
   },
   "dependencies": {
-    "@nuxt/eslint": "^1.2.0",
     "@nuxt/fonts": "^0.11.4",
     "@nuxt/icon": "^1.15.0",
-    "@nuxt/image": "^1.11.0",
-    "@nuxt/ui": "^3.3.6",
+    "@nuxt/image": "^1.11.2",
+    "@nuxt/ui": "^3.3.7",
     "@nuxtjs/i18n": "^9.5.6",
-    "nuxt": "^3.16.1",
-    "typescript": "^5.9.3",
-    "vue": "^3.5.22",
-    "vue-router": "^4.6.3"
+    "nuxt": "^3.21.11",
+    "vue": "^3.5.48",
+    "vue-router": "^4.6.5"
   },
   "devDependencies": {
-    "@iconify-json/lucide": "^1.2.69",
-    "@iconify-json/uil": "^1.2.3",
-    "eslint": "^9.37.0",
-    "wrangler": "^4.43.0"
+    "@iconify-json/lucide": "^1.2.170",
+    "@iconify-json/uil": "^1.2.4",
+    "@nuxt/eslint": "^1.17.0",
+    "eslint": "^9.39.5",
+    "typescript": "^5.9.3",
+    "vue-tsc": "^3.4.5"
   }
 }
