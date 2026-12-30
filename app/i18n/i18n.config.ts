@@ -3,6 +3,6 @@ import en from './locales/en_US.json'
 
 export default defineI18nConfig(() => ({
     legacy: false,
-    fallbackLocale: 'en',
+    fallbackLocale: 'fr',
     messages: { fr, en }
 }))

@@ -42,11 +42,11 @@
           </li>
 
           <li>
-            <NuxtLink class="text-white hover:text-white/75" to="#about">{{ $t('footer.nav.about') }}</NuxtLink>
+            <NuxtLink class="text-white hover:text-white/75" to="/#about">{{ $t('footer.nav.about') }}</NuxtLink>
           </li>
 
           <li>
-            <NuxtLink class="text-white hover:text-white/75" to="#projects">{{ $t('footer.nav.projects') }}</NuxtLink>
+            <NuxtLink class="text-white hover:text-white/75" to="/#projects">{{ $t('footer.nav.projects') }}</NuxtLink>
           </li>
 
           <li>
@@ -57,8 +57,15 @@
 
       <ul class="flex flex-wrap items-center justify-center mt-12 text-sm text-gray-400">
         <li>
-          <a :class="{ 'underline': $i18n.locale === 'en' }" class="hover:underline cursor-pointer" @click="setLocale('en')">English</a> /
-          <a :class="{ 'underline': $i18n.locale === 'fr' }" class="me-4 hover:underline md:me-6 cursor-pointer" @click="setLocale('fr')">Français</a>
+          <NuxtLink
+            v-for="l in availableLocales"
+            :key="l.code"
+            :class="{ 'underline': locale === l.code, 'ms-4 md:ms-6': l !== availableLocales[0] }"
+            class="hover:underline"
+            :to="switchLocalePath(l.code)"
+          >
+            {{ l.name }}
+          </NuxtLink>
         </li>
         <li>
           <NuxtLink to="/legal" class="me-4 hover:underline md:me-6">{{ $t('footer.legal') }}</NuxtLink>
@@ -76,7 +83,10 @@
 </template>
 
 <script setup lang="ts">
-const { setLocale } = useI18n();
+const { locale, locales } = useI18n();
+const switchLocalePath = useSwitchLocalePath();
+
+const availableLocales = computed(() => locales.value);
 
 const scrollToTop = () => {
   window.scrollTo({ top: 0, behavior: 'smooth' });

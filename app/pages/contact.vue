@@ -3,6 +3,14 @@ import { ref } from "vue";
 const toast = useToast();
 const { t } = useI18n();
 
+useSeoMeta({
+  title: () => t('seo.contact.title'),
+  description: () => t('seo.contact.description'),
+  ogTitle: () => t('seo.contact.og_title'),
+  ogDescription: () => t('seo.contact.og_description'),
+  twitterCard: 'summary',
+});
+
 const { public: { turnstile: { siteKey: turnstileSiteKey } } } = useRuntimeConfig();
 
 // Form fields
@@ -103,7 +111,7 @@ async function submitForm() {
   <section>
     <div class="isolate bg-white px-6 py-24 sm:py-32 lg:px-8">
       <div class="mx-auto max-w-2xl text-center">
-        <h2 class="text-center text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">{{ $t('contact.title') }}</h2>
+        <h1 class="text-center text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">{{ $t('contact.title') }}</h1>
         <p class="mt-2 text-lg/8 text-gray-600">{{ $t('contact.subtitle') }}</p>
       </div>
 

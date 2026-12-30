@@ -1,4 +1,28 @@
 {
+  "seo": {
+    "home": {
+      "title": "Freelance Backend & DevOps Software Engineer",
+      "description": "Yannick Burkard, freelance software engineer specializing in backend development (Node.js, NestJS, Go, PostgreSQL), DevOps, Docker and cloud infrastructure. Based in Haut-Rhin, available for your projects.",
+      "og_title": "Yannick Burkard — Freelance Backend & DevOps Software Engineer",
+      "og_description": "Freelance software engineer: Node.js, Go and PostgreSQL backends, DevOps, Docker and cloud. Let's talk about your project."
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "Get in touch with Yannick Burkard, freelance backend and DevOps engineer based in Haut-Rhin, to discuss your software project.",
+      "og_title": "Contact — Yannick Burkard, freelance backend & DevOps engineer",
+      "og_description": "Got an idea or a project to discuss? Reach out via the contact form."
+    },
+    "legal": {
+      "title": "Legal Notice",
+      "description": "Legal notice for yannick-burkard.eu.org, published by Yannick Burkard, sole proprietor.",
+      "og_title": "Legal Notice — Yannick Burkard",
+      "og_description": "Legal notice for yannick-burkard.eu.org."
+    },
+    "person": {
+      "job_title": "Software Engineer — Backend & DevOps",
+      "description": "Yannick Burkard is a freelance backend and DevOps engineer based in Haut-Rhin. He builds reliable, scalable applications with Node.js, Go and PostgreSQL, and co-founded Oona where he serves as CTO."
+    }
+  },
   "home": {
     "subtitle": "Software Engineer, specializing in Backend & DevOps"
   },

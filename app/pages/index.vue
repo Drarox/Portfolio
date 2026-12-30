@@ -89,8 +89,8 @@
         >
           <div class="flex items-center justify-center h-full">
             <img
-                alt=""
-                :src="item"
+                :alt="item.alt"
+                :src="item.src"
                 class="max-h-32 max-w-58 object-contain"
             >
           </div>
@@ -155,6 +155,67 @@
 
 <script setup lang="ts">
 const { t } = useI18n();
+
+const siteUrl = 'https://yannick-burkard.eu.org';
+
+useSeoMeta({
+  title: () => t('seo.home.title'),
+  description: () => t('seo.home.description'),
+  ogTitle: () => t('seo.home.og_title'),
+  ogDescription: () => t('seo.home.og_description'),
+  ogImage: `${siteUrl}/img/me.jpg`,
+  twitterCard: 'summary_large_image',
+  twitterTitle: () => t('seo.home.og_title'),
+  twitterDescription: () => t('seo.home.og_description'),
+  twitterImage: `${siteUrl}/img/me.jpg`,
+});
+
+const personSchema = computed(() => ({
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Yannick Burkard',
+  url: siteUrl,
+  image: `${siteUrl}/img/me.jpg`,
+  jobTitle: t('seo.person.job_title'),
+  description: t('seo.person.description'),
+  email: 'mailto:yannick.b443@gmail.com',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Strasbourg',
+    addressCountry: 'FR',
+  },
+  alumniOf: {
+    '@type': 'CollegeOrUniversity',
+    name: 'Université de Strasbourg',
+  },
+  knowsAbout: [
+    'Backend development',
+    'Node.js',
+    'NestJS',
+    'Go',
+    'PostgreSQL',
+    'DevOps',
+    'Docker',
+    'Linux',
+    'Cloud infrastructure',
+    'TypeScript',
+    'Nuxt',
+  ],
+  sameAs: [
+    'https://www.linkedin.com/in/yannick-burkard/',
+    'https://github.com/Drarox',
+    'https://medium.com/@yannick.burkard/',
+  ],
+}));
+
+useHead(() => ({
+  script: [
+    {
+      type: 'application/ld+json',
+      innerHTML: JSON.stringify(personSchema.value),
+    },
+  ],
+}));
 
 type ProjectTag = 'fullstack' | 'backend' | 'mobile' | 'devops' | 'other' | 'opensource';
 type ProjectFilter = 'all' | ProjectTag;
@@ -236,13 +297,13 @@ const filteredProjects = computed(() => {
 });
 
 const techItems = [
-  '/img/tech/node.png',
-  '/img/tech/nest.png',
-  '/img/tech/sql.png',
-  '/img/tech/go.png',
-  '/img/tech/nuxt.png',
-  '/img/tech/docker.png',
-  '/img/tech/flutter.png',
-  '/img/tech/express.png'
+  { src: '/img/tech/node.png', alt: 'Node.js' },
+  { src: '/img/tech/nest.png', alt: 'NestJS' },
+  { src: '/img/tech/sql.png', alt: 'PostgreSQL' },
+  { src: '/img/tech/go.png', alt: 'Go' },
+  { src: '/img/tech/nuxt.png', alt: 'Nuxt' },
+  { src: '/img/tech/docker.png', alt: 'Docker' },
+  { src: '/img/tech/flutter.png', alt: 'Flutter' },
+  { src: '/img/tech/express.png', alt: 'Express' },
 ];
 </script>

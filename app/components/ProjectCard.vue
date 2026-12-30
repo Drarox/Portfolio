@@ -12,7 +12,7 @@ defineProps<{
 
 <template>
   <a
-      :href="link" target="_blank"
+      :href="link" target="_blank" rel="noopener noreferrer"
       class="relative block overflow-hidden rounded-lg border border-gray-100 p-4 sm:p-6 lg:p-8 mb-6 lg:mb-8"
   >
   <span class="absolute inset-x-0 bottom-0 h-2 bg-gradient-to-r from-green-300 via-blue-500 to-purple-600" />
@@ -37,8 +37,9 @@ defineProps<{
       <div class="hidden sm:block sm:shrink-0">
         <img
             v-if="img && img !== 'github'"
-            alt=""
+            :alt="title"
             :src="img"
+            loading="lazy"
             class="size-14 rounded-full object-contain shadow-xs"
         >
         <Icon v-if="img === 'github'" class="size-14 rounded-full object-cover shadow-xs text-black" name="uil:github" />

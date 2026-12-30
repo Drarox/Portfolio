@@ -3,12 +3,18 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: false },
 
+  site: {
+    url: 'https://yannick-burkard.eu.org',
+    name: 'Yannick Burkard',
+  },
+
   modules: [
     '@nuxt/ui',
     '@nuxt/fonts',
     '@nuxt/eslint',
     '@nuxt/icon',
     '@nuxtjs/i18n',
+    '@nuxtjs/sitemap',
     '@nuxtjs/turnstile',
   ],
 
@@ -34,8 +40,13 @@ export default defineNuxtConfig({
       meta: [
         {
           name: "description",
-          content: "Software Engineer, specializing in Backend & DevOps",
+          content: "Freelance Software Engineer, specializing in Backend & DevOps",
         },
+        { property: "og:site_name", content: "Yannick Burkard" },
+        { property: "og:type", content: "website" },
+        { property: "og:image", content: "https://yannick-burkard.eu.org/img/me.jpg" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:image", content: "https://yannick-burkard.eu.org/img/me.jpg" },
       ],
       link: [
         { rel: 'icon', href: '/favicon.ico' },
@@ -45,15 +56,19 @@ export default defineNuxtConfig({
 
   i18n: {
     restructureDir: 'app/i18n',
-    strategy: "no_prefix",
-    defaultLocale: "en",
+    baseUrl: 'https://yannick-burkard.eu.org',
+    strategy: "prefix_except_default",
+    defaultLocale: "fr",
+    detectBrowserLanguage: false,
     locales: [
       {
         code: "fr",
+        language: "fr-FR",
         name: "Français",
       },
       {
         code: "en",
+        language: "en-US",
         name: "English",
       },
     ],
