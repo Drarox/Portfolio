@@ -1,6 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  compatibilityDate: '2024-11-01',
+  compatibilityDate: '2025-07-15',
   devtools: { enabled: false },
 
   modules: [
@@ -8,7 +8,6 @@ export default defineNuxtConfig({
     '@nuxt/fonts',
     '@nuxt/eslint',
     '@nuxt/icon',
-    '@nuxt/image',
     '@nuxtjs/i18n',
   ],
 
@@ -20,9 +19,9 @@ export default defineNuxtConfig({
     }
   },
 
-  pageTransition: { name: 'page', mode: 'out-in' },
-
   app: {
+    pageTransition: { name: 'page', mode: 'out-in' },
+
     head: {
       charset: "utf-8",
       viewport: "width=device-width, initial-scale=1",
@@ -44,6 +43,7 @@ export default defineNuxtConfig({
   },
 
   i18n: {
+    restructureDir: 'app/i18n',
     strategy: "no_prefix",
     defaultLocale: "en",
     locales: [
@@ -56,9 +56,5 @@ export default defineNuxtConfig({
         name: "English",
       },
     ],
-    vueI18n: "../i18n.config.ts",
-    bundle: {
-      optimizeTranslationDirective: false,
-    },
   },
 })

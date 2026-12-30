@@ -1,9 +1,9 @@
 # Personal Portfolio
 
-This is my personal portfolio built with [Nuxt 3](https://nuxt.com/) and [Tailwind CSS v4](https://tailwindcss.com/).
+This is my personal portfolio built with [Nuxt 4](https://nuxt.com/), [Nuxt UI v4](https://ui.nuxt.com/) and [Tailwind CSS v4](https://tailwindcss.com/).
 
 ## 🚀 Features
-- Built with Nuxt 3 and Tailwind CSS v4
+- Built with Nuxt 4, Nuxt UI v4 and Tailwind CSS v4
 - Fully responsive 
 - SEO optimized
 

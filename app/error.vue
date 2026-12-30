@@ -1,5 +1,9 @@
 <script lang="ts" setup>
-defineProps(["error"]);
+defineProps<{
+  error: {
+    statusCode: number
+  }
+}>();
 </script>
 
 <template>

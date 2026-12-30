@@ -19,21 +19,19 @@
     "build-and-deploy": "bun run build-static && bun run deploy-only"
   },
   "dependencies": {
-    "@nuxt/fonts": "^0.11.4",
-    "@nuxt/icon": "^1.15.0",
-    "@nuxt/image": "^1.11.2",
-    "@nuxt/ui": "^3.3.7",
-    "@nuxtjs/i18n": "^9.5.6",
-    "nuxt": "^3.21.11",
+    "@nuxt/ui": "^4.13.3",
+    "@nuxtjs/i18n": "^10.8.0",
+    "nuxt": "^4.7.1",
     "vue": "^3.5.48",
-    "vue-router": "^4.6.5"
+    "vue-router": "^5.7.7"
   },
   "devDependencies": {
     "@iconify-json/lucide": "^1.2.170",
     "@iconify-json/uil": "^1.2.4",
     "@nuxt/eslint": "^1.17.0",
-    "eslint": "^9.39.5",
-    "typescript": "^5.9.3",
+    "eslint": "^10.17.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
     "vue-tsc": "^3.4.5"
   }
 }

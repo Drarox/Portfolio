@@ -10,7 +10,7 @@
       <div class="mx-auto max-w-screen-xl flex flex-col items-center text-center lg:flex-row lg:items-center lg:text-left lg:mb-8">
 
       <div class="lg:mr-16 mb-6 lg:mb-0">
-          <UAvatar src="/img/me.jpg" size="xxl" class="bg-gray-900" />
+          <UAvatar src="/img/me.jpg" alt="Yannick Burkard" class="bg-gray-900 h-[306px] w-[306px]" />
       </div>
 
         <div class="text-left">

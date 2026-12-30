@@ -80,44 +80,44 @@ async function submitForm() {
         <p class="mt-2 text-lg/8 text-gray-600">{{ $t('contact.subtitle') }}</p>
       </div>
 
-      <form @submit.prevent="submitForm" class="mx-auto mt-16 max-w-xl sm:mt-20">
+      <form class="mx-auto mt-16 max-w-xl sm:mt-20" @submit.prevent="submitForm">
         <div class="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
           <div>
             <label for="first-name" class="block text-sm/6 font-semibold text-gray-900">{{ $t('contact.first_name') }}*</label>
             <div class="mt-2.5">
-              <input v-model="firstName" type="text" name="first-name" id="first-name" autocomplete="given-name" class="block w-full rounded-md bg-white px-3.5 py-2 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-blue-500" placeholder="John">
+              <input id="first-name" v-model="firstName" type="text" name="first-name" autocomplete="given-name" class="block w-full rounded-md bg-white px-3.5 py-2 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-blue-500" placeholder="John">
             </div>
           </div>
           <div>
             <label for="last-name" class="block text-sm/6 font-semibold text-gray-900">{{ $t('contact.last_name') }}*</label>
             <div class="mt-2.5">
-              <input v-model="lastName" type="text" name="last-name" id="last-name" autocomplete="family-name" class="block w-full rounded-md bg-white px-3.5 py-2 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-blue-500" placeholder="Doe">
+              <input id="last-name" v-model="lastName" type="text" name="last-name" autocomplete="family-name" class="block w-full rounded-md bg-white px-3.5 py-2 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-blue-500" placeholder="Doe">
             </div>
           </div>
           <div class="sm:col-span-2">
             <label for="company" class="block text-sm/6 font-semibold text-gray-900">{{ $t('contact.company') }}</label>
             <div class="mt-2.5">
-              <input v-model="company" type="text" name="company" id="company" autocomplete="organization" class="block w-full rounded-md bg-white px-3.5 py-2 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-blue-500" placeholder="My Company">
+              <input id="company" v-model="company" type="text" name="company" autocomplete="organization" class="block w-full rounded-md bg-white px-3.5 py-2 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-blue-500" placeholder="My Company">
             </div>
           </div>
           <div class="sm:col-span-2">
             <label for="email" class="block text-sm/6 font-semibold text-gray-900">{{ $t('contact.email') }}*</label>
             <div class="mt-2.5">
-              <input v-model="email" type="email" name="email" id="email" autocomplete="email" class="block w-full rounded-md bg-white px-3.5 py-2 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-blue-500" placeholder="your@email.com">
+              <input id="email" v-model="email" type="email" name="email" autocomplete="email" class="block w-full rounded-md bg-white px-3.5 py-2 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-blue-500" placeholder="your@email.com">
             </div>
           </div>
           <div class="sm:col-span-2">
             <label for="phone-number" class="block text-sm/6 font-semibold text-gray-900">{{ $t('contact.phone') }}</label>
             <div class="mt-2.5">
               <div class="flex rounded-md bg-white outline-1 -outline-offset-1 outline-gray-300 has-[input:focus-within]:outline-2 has-[input:focus-within]:-outline-offset-2 has-[input:focus-within]:outline-blue-500">
-                <input v-model="phoneNumber" type="text" name="phone-number" id="phone-number" class="block w-full rounded-md bg-white px-3.5 py-2 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-blue-500" placeholder="1234567890">
+                <input id="phone-number" v-model="phoneNumber" type="text" name="phone-number" class="block w-full rounded-md bg-white px-3.5 py-2 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-blue-500" placeholder="1234567890">
               </div>
             </div>
           </div>
           <div class="sm:col-span-2">
             <label for="message" class="block text-sm/6 font-semibold text-gray-900">{{ $t('contact.message') }}*</label>
             <div class="mt-2.5">
-              <textarea v-model="message" name="message" id="message" rows="4" class="block w-full rounded-md bg-white px-3.5 py-2 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-blue-500"></textarea>
+              <textarea id="message" v-model="message" name="message" rows="4" class="block w-full rounded-md bg-white px-3.5 py-2 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-blue-500" />
             </div>
           </div>
         </div>
