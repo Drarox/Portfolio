@@ -9,6 +9,7 @@ export default defineNuxtConfig({
     '@nuxt/eslint',
     '@nuxt/icon',
     '@nuxtjs/i18n',
+    '@nuxtjs/turnstile',
   ],
 
   css: ['~/assets/css/main.css'],

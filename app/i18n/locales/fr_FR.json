@@ -135,7 +135,8 @@
     "email": "E-mail",
     "phone": "Numéro de téléphone",
     "message": "Message",
-    "send": "Envoyer le message"
+    "send": "Envoyer le message",
+    "captcha": "Veuillez compléter la vérification de sécurité."
   },
   "footer": {
     "subtitle": "Développement de logiciels évolutifs et sécurisés",

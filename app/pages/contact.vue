@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { ref } from "vue";
 const toast = useToast();
+const { t } = useI18n();
+
+const { public: { turnstile: { siteKey: turnstileSiteKey } } } = useRuntimeConfig();
 
 // Form fields
 const firstName = ref("");
@@ -9,6 +12,12 @@ const company = ref("");
 const email = ref("");
 const phoneNumber = ref("");
 const message = ref("");
+const website = ref(""); // honeypot: hidden input that must stay empty
+const sending = ref(false);
+
+// Cloudflare Turnstile
+const turnstile = ref<{ reset: () => void } | null>(null);
+const turnstileToken = ref("");
 
 // Validation errors
 const errors = ref<string[]>([]);
@@ -26,7 +35,6 @@ function showErrorToast(title: string, description?: string) {
 async function submitForm() {
   errors.value = [];
 
-  // Validate required fields
   if (!firstName.value) errors.value.push("First name is required.");
   if (!lastName.value) errors.value.push("Last name is required.");
   if (!email.value) errors.value.push("Email is required.");
@@ -37,24 +45,37 @@ async function submitForm() {
     return;
   }
 
+  const token = turnstileToken.value;
+  if (turnstileSiteKey && !token) {
+    showErrorToast(t("contact.captcha"));
+    return;
+  }
+
+  sending.value = true;
+
   try {
+    const details: string[] = [];
+    if (company.value) details.push(`Company: ${company.value}`);
+    if (phoneNumber.value) details.push(`Phone: ${phoneNumber.value}`);
+
     // Send POST request
-    const { error } = await useFetch("https://api.yannick-burkard.eu.org/api/mail/contact", {
+    const res = await fetch("https://mail-worker.yannick-burkard.eu.org", {
       method: "POST",
-      body: {
-        source: "yannick-burkard.eu.org",
-        content: `
-      <p><strong>Name:</strong> ${firstName.value} ${lastName.value}</p>
-      <p><strong>Company:</strong> ${company.value}</p>
-      <p><strong>Email:</strong> ${email.value}</p>
-      <p><strong>Phone:</strong> ${phoneNumber.value}</p>
-      <p><strong>Message:</strong></p>
-      <p>${message.value.replace(/\n/g, "<br>")}</p>
-    `,
-      },
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: `${firstName.value} ${lastName.value}`.trim(),
+        email: email.value,
+        subject: "Contact from yannick-burkard.eu.org",
+        message: details.length > 0 ? `${details.join("\n")}\n\n${message.value}` : message.value,
+        website: website.value, // honeypot: hidden input that must stay empty
+        turnstileToken: token,
+      }),
     });
 
-    if (error.value) throw new Error("Failed to send message");
+    if (!res.ok) {
+      const body = await res.json().catch(() => null);
+      throw new Error(body?.error ?? `Request failed with status ${res.status}`);
+    }
 
     showSuccessToast("Thanks for reaching out!");
 
@@ -65,9 +86,15 @@ async function submitForm() {
     email.value = "";
     phoneNumber.value = "";
     message.value = "";
+    website.value = "";
   } catch (error) {
     console.log(error);
     showErrorToast("Something went wrong. Please try again later.");
+  } finally {
+    // Turnstile tokens are single-use: always reset the widget.
+    sending.value = false;
+    turnstileToken.value = "";
+    turnstile.value?.reset();
   }
 }
 </script>
@@ -120,9 +147,14 @@ async function submitForm() {
               <textarea id="message" v-model="message" name="message" rows="4" class="block w-full rounded-md bg-white px-3.5 py-2 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-blue-500" />
             </div>
           </div>
+          <!-- Honeypot: hidden from users, bots may fill it -->
+          <input v-model="website" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden">
+        </div>
+        <div v-if="turnstileSiteKey" class="mt-8 flex justify-center">
+          <NuxtTurnstile ref="turnstile" v-model="turnstileToken" :options="{ theme: 'auto' }" />
         </div>
         <div class="mt-10">
-          <button type="submit" class="block w-full rounded-md bg-gradient-to-r from-green-300 via-blue-500 to-purple-600 px-3.5 py-2.5 text-center font-bold text-white shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer">
+          <button type="submit" :disabled="sending" class="block w-full rounded-md bg-gradient-to-r from-green-300 via-blue-500 to-purple-600 px-3.5 py-2.5 text-center font-bold text-white shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-60">
             {{ $t('contact.send') }}
           </button>
         </div>

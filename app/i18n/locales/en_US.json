@@ -135,7 +135,8 @@
     "email": "Email",
     "phone": "Phone number",
     "message": "Message",
-    "send": "Send message"
+    "send": "Send message",
+    "captcha": "Please complete the security check."
   },
   "footer": {
     "subtitle": "Building Scalable & Secure Software",
