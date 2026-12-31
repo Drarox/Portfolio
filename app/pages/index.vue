@@ -1,6 +1,6 @@
 <template>
   <main>
-    <div class="isolate -z-10">
+    <div class="pointer-events-none isolate -z-10">
       <div class="absolute inset-x-0 top-[-10rem] transform-gpu overflow-hidden blur-3xl sm:top-[-25rem]" aria-hidden="true">
         <div class="relative left-1/2 -z-10 aspect-1155/678 w-[36.125rem] max-w-none -translate-x-1/2 rotate-[30deg] bg-linear-to-tr from-green-300 via-blue-500 to-purple-600 opacity-30 sm:left-[calc(100%-40rem)] sm:w-[72.1875rem]" style="clip-path: polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)"/>
       </div>
@@ -142,7 +142,7 @@
         <div class="flex flex-col items-center gap-4 rounded-lg bg-gradient-to-r from-green-300 via-blue-500 to-purple-600 p-6 shadow-lg sm:flex-row sm:justify-between" >
           <strong class="text-xl text-white sm:text-xl font-bold">{{ $t('lets_talk.title') }}</strong>
 
-          <NuxtLink to="/contact" class="inline-flex items-center gap-2 rounded-full border border-white bg-white px-8 py-3 text-blue-500 md:text-indigo-600 hover:bg-transparent hover:text-white focus:ring-3 focus:outline-hidden">
+          <NuxtLink :to="localePath('/contact')" class="inline-flex items-center gap-2 rounded-full border border-white bg-white px-8 py-3 text-blue-500 md:text-indigo-600 hover:bg-transparent hover:text-white focus:ring-3 focus:outline-hidden">
             <span class="text-sm font-bold"> {{ $t('lets_talk.button') }} </span>
 
             <Icon name="uil:arrow-right" class="size-5" />
@@ -155,6 +155,7 @@
 
 <script setup lang="ts">
 const { t } = useI18n();
+const localePath = useLocalePath();
 
 const siteUrl = 'https://yannick-burkard.eu.org';
 

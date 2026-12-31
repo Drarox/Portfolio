@@ -59,7 +59,12 @@ export default defineNuxtConfig({
     baseUrl: 'https://yannick-burkard.eu.org',
     strategy: "prefix_except_default",
     defaultLocale: "fr",
-    detectBrowserLanguage: false,
+    detectBrowserLanguage: {
+      useCookie: true,
+      cookieKey: 'i18n_redirected',
+      redirectOn: 'root',
+      fallbackLocale: 'en',
+    },
     locales: [
       {
         code: "fr",
